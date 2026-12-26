@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+  <title>DevG — gathering.kr</title>
+  <meta name="description" content="DevG — AI 자동화와 쓸 만한 작은 앱을 만듭니다.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ED%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --text: #1a1c1f;
+      --muted: #5c6470;
+      --line: #e3e5e8;
+      --accent: #2563eb;
+      --accent-soft: #eff4ff;
+      --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 16px rgba(16, 24, 40, 0.05);
+      --shadow-hover: 0 2px 4px rgba(16, 24, 40, 0.06), 0 10px 28px rgba(16, 24, 40, 0.09);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111214;
+        --surface: #1a1c20;
+        --text: #eef0f3;
+        --muted: #9aa3b0;
+        --line: #2a2d33;
+        --accent: #7aa7ff;
+        --accent-soft: #1c2536;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 64px 20px 48px;
+    }
+
+    header {
+      margin-bottom: 36px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .brand-mark {
+        color: #0e1320;
+      }
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 7vw, 2.75rem);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .tagline {
+      margin: 0;
+      max-width: 34ch;
+      font-size: 1.08rem;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    main h2 {
+      margin: 0 0 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .cards {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-1px);
+    }
+
+    .card:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .card-icon {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .card-icon svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    .card-body {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .card-title {
+      display: block;
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+
+    .card-desc {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    .card-arrow {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .card:hover .card-arrow {
+      color: var(--accent);
+    }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        padding: 44px 16px 36px;
+      }
+
+      .card {
+        padding: 16px;
+        gap: 12px;
+      }
+
+      .card-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card {
+        transition: none;
+      }
+
+      .card:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <p class="brand"><span class="brand-mark" aria-hidden="true">D</span>gathering.kr</p>
+      <h1>DevG</h1>
+      <p class="tagline">AI 자동화와 쓸 만한 작은 앱을 만듭니다.</p>
+    </header>
+
+    <main>
+      <h2>앱과 링크</h2>
+      <ul class="cards">
+        <li>
+          <a class="card" href="./offerpass/">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.4"/></svg>
+            </span>
+            <span class="card-body">
+              <span class="card-title">비밀번호 비서 (OfferPassword)</span>
+              <span class="card-desc">40대 이상도 쉽게 쓰는 기기 내 암호화 비밀번호 메모·찾기 앱 안내</span>
+            </span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="./offerpass/privacy/">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-2.9 8.3-7 10-4.1-1.7-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <span class="card-body">
+              <span class="card-title">비밀번호 비서 개인정보 처리방침</span>
+              <span class="card-desc">비밀번호 비서 앱의 개인정보 처리방침</span>
+            </span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="https://www.threads.net/@dev.gathering" target="_blank" rel="noopener">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8.5c-.8-2-2.6-3.2-5-3.2-3.6 0-6.2 2.7-6.2 6.7s2.6 6.7 6.2 6.7c3.3 0 5.4-1.9 5.4-4.4 0-2.5-1.9-4-4.6-4-2.1 0-3.6 1-3.6 2.5 0 1.2 1 2 2.4 2 1.9 0 3-1.5 3-4V9.5c.9 1 1.4 2.3 1.4 4.1 0 .5 0 1-.1 1.4"/></svg>
+            </span>
+            <span class="card-body">
+              <span class="card-title">Threads</span>
+              <span class="card-desc">@dev.gathering · 만드는 이야기와 소식</span>
+            </span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="https://github.com/hwyl7676" target="_blank" rel="noopener">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+            </span>
+            <span class="card-body">
+              <span class="card-title">GitHub</span>
+              <span class="card-desc">@hwyl7676 · 만든 것들의 코드</span>
+            </span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </main>
+
+    <footer>
+      <p>© 2026 DevG · gathering.kr</p>
+    </footer>
+  </div>
+</body>
+</html>
